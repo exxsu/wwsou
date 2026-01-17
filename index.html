@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wwsou</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            padding: 20px;
+            overflow: hidden; /* Prevent scrollbars from petals */
+        }
+
+        .sakura-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            background: #ffc0cb;
+            border-radius: 100% 0 100% 0;
+            opacity: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translate(0, -10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(50px, 105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 700px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .avatar-section {
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #f0f0f0;
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.03);
+        }
+
+        .content-section {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .name {
+            color: #1a1a1a;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .status {
+            color: #888888;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .bio {
+            color: #555555;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #f8f8f8;
+            border: 1px solid #eeeeee;
+            border-radius: 50%;
+            color: #333333;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .link-btn:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+            border-color: #1a1a1a;
+            transform: scale(1.1);
+        }
+
+        .link-btn i {
+            font-size: 1.4rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .links {
+                justify-content: center;
+            }
+
+            .name {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sakura-container"></div>
+    <div class="container">
+        <div class="avatar-section">
+            <img src="https://i.pinimg.com/736x/0a/a7/6e/0aa76e61452e16d7a63199e1c4bd05e2.jpg" alt="Avatar" class="avatar">
+        </div>
+
+        <div class="content-section">
+            <h1 class="name">wwsou</h1>
+            <p class="status">she/her • 21 • artist</p>
+            <p class="bio">//////////////////////</p>
+
+            <div class="links">
+                <a href="https://t.me/coldveines" class="link-btn" target="_blank" title="Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="https://soundcloud.com/wwsoulikedme/tracks" class="link-btn" target="_blank" title="SoundCloud">
+                    <i class="fab fa-soundcloud"></i>
+                </a>
+                <a href="https://music.yandex.ru/playlists/da65f476-5ca9-657b-9de7-eefec3452648?utm_source=desktop&utm_medium=copy_link" class="link-btn" target="_blank" title="Yandex Music">
+                    <i class="fab fa-yandex"></i>
+                </a>
+                <a href="https://ru.pinterest.com/yokiora/" class="link-btn" target="_blank" title="Pinterest">
+                    <i class="fab fa-pinterest"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createPetal(isInitial = false) {
+            const container = document.querySelector('.sakura-container');
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+
+            // Random size between 10px and 20px
+            const size = Math.random() * 10 + 10;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+
+            // Random horizontal position
+            petal.style.left = `${Math.random() * 100}vw`;
+
+            // Random fall duration between 5s and 10s
+            const duration = Math.random() * 5 + 5;
+            petal.style.animationDuration = `${duration}s`;
+
+            // If initial, set negative delay to populate screen immediately
+            if (isInitial) {
+                 petal.style.animationDelay = `-${Math.random() * duration}s`;
+            } else {
+                 petal.style.animationDelay = '0s';
+            }
+
+            container.appendChild(petal);
+
+            // Remove petal after animation finishes
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000);
+        }
+
+        // Create initial batch
+        for(let i=0; i<30; i++) {
+            createPetal(true);
+        }
+
+        // Continue creating petals
+        setInterval(() => createPetal(false), 300);
+    </script>
+</body>
+</html>
